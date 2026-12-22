@@ -28,9 +28,6 @@
 //
 // Ported from monero-project/monero (src/mnemonics/electrum-words.cpp) to Dart by Cake Labs LLC.
 
-import 'dart:convert';
-
-import 'package:hashlib/hashlib.dart';
 import 'package:polyseed/src/mnemonics/legacy/de_lang.dart';
 import 'package:polyseed/src/mnemonics/legacy/en_lang.dart';
 import 'package:polyseed/src/mnemonics/legacy/eo_lang.dart';
@@ -43,6 +40,7 @@ import 'package:polyseed/src/mnemonics/legacy/nl_lang.dart';
 import 'package:polyseed/src/mnemonics/legacy/pt_lang.dart';
 import 'package:polyseed/src/mnemonics/legacy/ru_lang.dart';
 import 'package:polyseed/src/mnemonics/legacy/zh_s_lang.dart';
+import 'package:polyseed/src/utils/crc32.dart';
 import 'package:polyseed/src/utils/exceptions.dart';
 import 'package:polyseed/src/utils/list_extension.dart';
 
@@ -157,7 +155,7 @@ class LegacySeedLang {
       trimmedWords += words[i].substring(0, actualPrefixLength);
     }
 
-    final checksum = crc32code(trimmedWords, encoding: Encoding.getByName('utf-8'));
+    final checksum = CRC32.compute(trimmedWords);
     return (checksum % words.length);
   }
 }
